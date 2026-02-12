@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} base {% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="shortcut icon" href="{% static 'auditoria/img/favicon.ico' %}" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <img src="{% static 'auditoria/img/IPAM_header.png' %}" alt="logo" class="logo_img" >
+    </header>
+    <main>
+        {% block content %}
+        
+        {% endblock %}
+    </main>
+    <footer>
+        <p>Desenvolvimento at @delcio.cruz</p>
+    </footer>
+</body>
+</html>
