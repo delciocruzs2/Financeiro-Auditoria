@@ -16,7 +16,7 @@ header {
     border: solid black 1px;
     color: white;
     display: flex;
-    justify-content: center;
+    justify-content: left;
     padding: 1rem;
     text-align: center;
     width: 100%;
@@ -43,3 +43,4 @@ footer {
     height: 50px;
     width: auto;
 }
+
