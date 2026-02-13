@@ -10,7 +10,25 @@
 </head>
 <body>
     <header>
-        <img src="{% static 'auditoria/img/IPAM_header.png' %}" alt="logo" class="logo_img" >
+        <div class="div_img" >
+            <img src="{% static 'auditoria/img/IPAM_header.png' %}" alt="logo" class="logo_img" >
+        </div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="">
+                        <img src="{% static 'auditoria/img/base_dados.png' %}" alt="Base de dados">
+                        <span>Base de Dados</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                        <img src="{% static 'auditoria/img/razao.png' %}" alt="Auditoria">
+                        <span>Auditoria</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
     </header>
     <main>
         {% block content %}
