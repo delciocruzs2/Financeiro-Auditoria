@@ -1,0 +1,44 @@
+{% extends 'auditoria/base.html' %}
+
+{% load static %}
+
+{% block title %} Base de Dados {% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'auditoria/css/database.css' %}">
+{% endblock %}
+
+{% block content %}
+<main>
+    <h2 >ARQUIVOS RAZÃO</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <fieldset>
+            <legend class="format_text">Razão anterior</legend>
+            <div>
+                {{ form.previous_file }}
+            </div>
+        </fieldset>
+        
+        <fieldset>
+            <legend class="format_text">Razão atual</legend>
+            <div>
+                {{ form.current_file }}
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend class="format_text">Taxa administrativa (%)</legend>
+            <div>
+                {{ form.taxa_adm }}
+            </div>
+        </fieldset>
+
+        <div class="div_button">
+            <button type="submit">Enviar para Auditoria</button>
+        </div>
+    </form>
+</main>
+
+{% endblock %}

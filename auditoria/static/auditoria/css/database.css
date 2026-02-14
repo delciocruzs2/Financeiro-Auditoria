@@ -1,0 +1,53 @@
+main  {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+main h2 {
+    text-align: center;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: green;
+    -webkit-text-stroke: 1px rgb(16, 107, 16);         
+    text-shadow: 0 0 15px rgba(27, 77, 46, 0.4); 
+    display: inline-block;
+    letter-spacing: 2px;
+}
+
+main form {
+    display: flex;
+    flex-direction: column;   
+}
+
+main form fieldset {
+    display: flex;
+    padding: 1rem;
+    margin-top: 0.5em;
+}
+
+main form fieldset legend {
+    padding: 0.4rem;
+}
+
+main form div button {
+    background-color: rgb(43, 155, 43);
+    border-color: rgb(43, 155, 43);
+    color: white;
+    padding: 0.2rem;
+}
+
+.format_text {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: green;
+    -webkit-text-stroke: 0.2px rgb(16, 107, 16);         
+    text-shadow: 0 0 15px rgba(27, 77, 46, 0.4); 
+    display: inline-block;
+}
+
+.div_button {
+    margin-top: 0.7rem;
+}

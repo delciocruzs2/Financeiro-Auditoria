@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %} base {% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'auditoria/css/base.css' %}">
     <link rel="shortcut icon" href="{% static 'auditoria/img/favicon.ico' %}" type="image/x-icon">
+    {% block extra_css %}
+    {% endblock %}
 </head>
 <body>
     <header>
@@ -16,7 +18,7 @@
         <nav>
             <ul>
                 <li>
-                    <a href="">
+                    <a href="{% url 'database' %}">
                         <img src="{% static 'auditoria/img/base_dados.png' %}" alt="Base de dados">
                         <span>Base de Dados</span>
                     </a>
