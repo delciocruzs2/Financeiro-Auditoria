@@ -30,7 +30,7 @@ class Data_Bases_View(View):
 
             # 5. Redireciona o usuário para a URL da aba de Auditoria
             # Certifique-se de que o 'name' na sua urls.py seja 'auditoria'
-            return redirect('auditoria_resultado') 
+            return redirect('auditory') 
 
         return render(request, 'auditoria/database.html', {'form': form})
     

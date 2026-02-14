@@ -29,7 +29,7 @@ def load_razao(uploaded_file):
         # Tenta diferentes encodings comuns em arquivos contábeis
         df = pd.read_csv(uploaded_file, encoding='latin1', sep=None, engine='python')
     else:
-        df = pd.read_excel(uploaded_file)
+        df = pd.read_excel(uploaded_file, header=2)
 
     # Limpeza de nomes de colunas
     df.columns = df.columns.astype(str).str.strip().str.replace("\ufeff", "")
@@ -75,6 +75,14 @@ def processar_auditoria_completa(file_ant, file_atu, taxa_adm):
 
     # Converte as datas para texto antes de enviar para a View/Session
     divergencias["Dt Apuração"] = divergencias["Dt Apuração"].dt.strftime('%d/%m/%Y')
+
+    # Renomeia as colunas para nomes que o Django Template aceita sem erro
+    divergencias = divergencias.rename(columns={
+        "Dt Apuração": "data",
+        "Valor Líquido_Ant": "valor_ant",
+        "Valor Líquido_Atual": "valor_atu",
+        "Desc. Rubrica": "rubrica"
+    })
 
     return {
         'resumo': {

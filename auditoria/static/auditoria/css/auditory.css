@@ -1,0 +1,63 @@
+main {
+    margin: 0;
+    padding: 0.7rem;
+}
+
+/* Referente ao section 1 */
+
+main section {
+    background-color: green;
+    border: 1px solid rgb(8, 71, 8);
+    box-shadow: 2px 2px 2px 0px rgba(12, 113, 27, 0.75);
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem;
+}
+
+main section div h3 {
+    color: rgb(231, 234, 231);
+    font-family: 'Arial Black', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    -webkit-text-stroke: 0.2px rgb(16, 107, 16);          
+}
+
+main section div p {
+    color: rgb(231, 234, 231); 
+    font-family: 'Arial Black', sans-serif;
+    font-size: 0.7rem;        
+}
+
+/* Referente ao table */
+
+main table {
+    border: 1px solid rgb(10, 10, 10);
+    font-size: 0.8rem;
+}
+
+main table thead {
+    border: 1px solid rgb(45, 28, 198);
+}
+
+main table thead tr {
+    border: 1px solid rgb(245, 37, 37);
+}
+
+/* Referente aos metadados */
+main table thead tr th {
+    background-color: rgb(204, 204, 209);
+    border: 1px solid rgb(18, 19, 18);
+    font-family: 'Arial Black', sans-serif;
+    font-size: 0.55rem;
+    padding: 0.15rem;
+    text-transform: uppercase;
+}
+
+/* Referente as linhas */
+table tbody tr td {
+    border: 1px solid rgb(206, 206, 208);
+    font-size: 0.7rem;
+    padding: 0.1rem 1rem;
+    text-align: center;
+}
