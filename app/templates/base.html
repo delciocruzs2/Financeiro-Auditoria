@@ -13,7 +13,9 @@
 <body>
     <header>
         <div class="div_img" >
-            <img src="{% static 'app/img/IPAM_header.png' %}" alt="logo" class="logo_img" >
+            <a href="{% url 'home' %}">
+                <img src="{% static 'app/img/IPAM_header.png' %}" alt="logo" class="logo_img" >
+            </a> 
         </div>
         <nav>
             <ul>
@@ -24,9 +26,15 @@
                     </a>
                 </li>
                 <li>
+                    <a href="{% url 'fee' %}">
+                        <img src="{% static 'app/img/imposto.png' %}" alt="Fee Mensal">
+                        <span>Fee Mensal</span>
+                    </a>
+                </li>
+                <li>
                     <a href="{% url 'auditory' %}">
-                        <img src="{% static 'auditoria/img/razao.png' %}" alt="Auditoria">
-                        <span>Divergência Retroativa</span>
+                        <img src="{% static 'app/img/razao.png' %}" alt="Auditorias">
+                        <span>Divergências Retroativas</span>
                     </a>
                 </li>
             </ul>
