@@ -27,6 +27,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'auditoria',
+    'calculation_fee',
+    'data_base',
 ]
 
 MIDDLEWARE = [
