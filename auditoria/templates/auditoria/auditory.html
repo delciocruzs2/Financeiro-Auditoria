@@ -23,7 +23,7 @@
         <h3>Divergências</h3>
         <p>{{ dados.resumo.qtd_disagreements }} itens</p>
     </div>
-    <form action="{% url 'clear_audit' %}" method="POST">
+    <form action="{% url 'clear_auditory' %}" method="POST">
     {% csrf_token %}
         <button type="submit">
             <img src="{% static 'auditoria/img/descarte.png' %}" alt="">

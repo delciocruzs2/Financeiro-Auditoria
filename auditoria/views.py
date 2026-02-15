@@ -63,7 +63,7 @@ class Auditory_View(View):
         # Renders the audit page with the data.
         return render(request, 'auditoria/auditory.html', {'dados': result})
     
-class ClearAuditView(View):
+class Clear_Auditory_View(View):
     """Clear the session and delete the current audit."""
     def post(self, request):
         # Exact key name defined in the Data_Bases_View post.
