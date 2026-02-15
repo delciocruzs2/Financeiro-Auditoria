@@ -1,48 +1,74 @@
 from django.shortcuts import render, redirect
 from django.views import View
 from auditoria.forms import Data_Bases_Forms
-from auditoria.services import processar_auditoria_completa
+from auditoria.services import process_full_audit
 
 class HomeView(View):
+    """View for parent HTML base serves as inheritance for other HTML files."""
     def get(self,request) -> render:
         return render(request, template_name='auditoria/base.html')
     
 class Data_Bases_View(View):
+    """
+    Handles database file uploads for FEE auditing.
+
+    Methods:
+        GET: Renders the upload form (database.html).
+        POST: Receives user-uploaded files, passes them to services.py for processing, 
+              and creates a session to store the treated audit data.
+    """
     def get(self, request) -> render:
         form = Data_Bases_Forms()
         return render(request,'auditoria/database.html', {'form': form})
     
     def post(self, request):
-        # 1. Instancia o formulário com os arquivos (request.FILES)
+        # Instantiate the form with the files (request.FILES)
         form = Data_Bases_Forms(request.POST, request.FILES)
 
         if form.is_valid():
-            # 2. Coleta os dados validados
-            f_ant = request.FILES.get('previous_file')
-            f_atu = request.FILES.get('current_file')
-            taxa = form.cleaned_data['taxa_adm']
+            # Collects validated data.
+            file_previous = request.FILES.get('previous_file')
+            file_current = request.FILES.get('current_file')
+            tax = form.cleaned_data['tax_adm']
 
-            # 3. Executa o "trabalho pesado" no services.py
-            resultado = processar_auditoria_completa(f_ant, f_atu, taxa)
+            # It performs the "heavy lifting" in services.py.
+            result = process_full_audit(file_previous, file_current, tax)
 
-            # 4. Salva o resultado na sessão (memória temporária do navegador)
-            request.session['resultado_auditoria'] = resultado
+            # Saves the result in the session (temporary browser memory).
+            request.session['result_auditory'] = result
 
-            # 5. Redireciona o usuário para a URL da aba de Auditoria
-            # Certifique-se de que o 'name' na sua urls.py seja 'auditoria'
+            # Redirects the user to the Audit tab URL
+            # Make sure the 'name' in your urls.py is 'audit'
             return redirect('auditory') 
 
         return render(request, 'auditoria/database.html', {'form': form})
     
-class Auditory_Result_View(View):
+class Auditory_View(View):
+    """
+    Renders the audit results on the auditory.html template.
+
+    Methods:
+        GET: Retrieves the processed data from the session. If data exists, 
+              it renders the results; otherwise, it displays the audit page 
+              without data.
+    """
     def get(self, request):
-        # 1. Recupera os dados da sessão
-        resultado = request.session.get('resultado_auditoria')
+        # Retrieves session data.
+        result = request.session.get('result_auditory')
 
-        # 2. Se o usuário tentar acessar a página sem processar nada, manda de volta
-        if not resultado:
+        # Redirect at auditory.html.
+        if not result:
             return render(request, 'auditoria/auditory.html')
-        #redirect('database')
 
-        # 3. Renderiza a página de auditoria com os dados
-        return render(request, 'auditoria/auditory.html', {'dados': resultado})
+        # Renders the audit page with the data.
+        return render(request, 'auditoria/auditory.html', {'dados': result})
+    
+class ClearAuditView(View):
+    """Clear the session and delete the current audit."""
+    def post(self, request):
+        # Exact key name defined in the Data_Bases_View post.
+        if 'result_auditory' in request.session:
+            del request.session['result_auditory']
+        
+        # Redirect to'auditory.html'
+        return redirect('auditory')
