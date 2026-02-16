@@ -1,33 +1,27 @@
 from django.shortcuts import render, redirect
 from django.views import View
-from auditoria.services import process_full_audit
-    
+from .services import perform_audit_comparison
+
 class Auditory_View(View):
     """
-    Renders the audit results on the auditory.html template.
-
-    Methods:
-        GET: Retrieves the processed data from the session. If data exists, 
-              it renders the results; otherwise, it displays the audit page 
-              without data.
+    Renders the audit results by comparing previous and current data from the session.
     """
     def get(self, request):
-        # Retrieves session data.
-        result = request.session.get('result_auditory')
+        # 1. Retrieve the separated data from session
+        data_prev = request.session.get('df_previous')
+        data_curr = request.session.get('df_current')
 
-        # Redirect at auditory.html.
-        if not result:
+        # 2. If data is missing, render the empty page
+        if not data_prev or not data_curr:
             return render(request, 'auditoria/auditory.html')
 
-        # Renders the audit page with the data.
-        return render(request, 'auditoria/auditory.html', {'dados': result})
-    
-class Clear_Auditory_View(View):
-    """Clear the session and delete the current audit."""
-    def post(self, request):
-        # Exact key name defined in the Data_Bases_View post.
-        if 'result_auditory' in request.session:
-            del request.session['result_auditory']
-        
-        # Redirect to'auditory.html'
-        return redirect('auditory')
+        # 3. Perform the calculation only for discrepancies
+        audit_result = perform_audit_comparison(data_prev, data_curr)
+
+        # 4. Prepare context (using the keys your HTML expects)
+        context = {
+            'discrepancies_count': audit_result['summary']['discrepancies_count'],
+            'audit_table': audit_result['results']
+        }
+
+        return render(request, 'auditoria/auditory.html', context)

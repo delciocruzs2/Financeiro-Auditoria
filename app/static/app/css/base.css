@@ -11,13 +11,13 @@ html, body {
 }
 
 header {
-    align-content:center;
+    align-content: center;
     background-color: green; 
     border-bottom: solid black 1px;
     color: white;
     display: flex;
-    justify-content:space-between;
-    padding:0.5rem 2rem;
+    justify-content: space-between;
+    padding: 0.5rem 2rem;
     width: 100%;
 }
 
@@ -30,9 +30,11 @@ header nav ul {
     display: flex;       
     list-style: none;    
     gap: 30px;
+    align-items: center;
 }
 
-header nav ul li a {
+header nav ul li a, 
+header nav ul li form button {
     display: flex;
     flex-direction: column; 
     align-items: center;    
@@ -40,19 +42,31 @@ header nav ul li a {
     color: white;
     font-size: 0.8rem;      
     gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
 }
 
-header nav ul li a img {
+header nav ul li a img, 
+header nav ul li form button img {
     width: 2.5rem;
     height: auto;
     max-width: 40px;
     min-width: 25px;
-    
     transition: transform 0.2s;
 }
 
-header nav ul li a:hover img {
+header nav ul li a:hover img, 
+header nav ul li form button:hover img {
     transform: scale(1.1);
+}
+
+header nav ul li form {
+    margin: 0;
+    padding: 0;
+    display: flex;
 }
 
 main {
@@ -80,4 +94,3 @@ footer {
 .div_img {
     align-content: center;
 }
-

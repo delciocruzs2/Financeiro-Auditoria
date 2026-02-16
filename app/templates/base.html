@@ -37,6 +37,15 @@
                         <span>Divergências Retroativas</span>
                     </a>
                 </li>
+                <li>
+                    <form action="{% url 'clear_auditory' %}" method="POST">
+                        {% csrf_token %}
+                        <button type="submit">
+                            <img src="{% static 'auditoria/img/descarte.png' %}" alt="Clear Session">
+                            <span>Limpar Dados</span>
+                        </button>
+                    </form>
+                </li>
             </ul>
         </nav>
     </header>
