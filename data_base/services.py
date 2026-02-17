@@ -103,7 +103,6 @@ def load_ledger_normalized(uploaded_file):
     df["Credit_Float"] = df["Crédito"].apply(clean_currency_brazil)
     df["Net Value"] = (df["Credit_Float"] + df["Debit_Float"]).round(2)
 
-    # --- CORREÇÃO DO ERRO DE SERIALIZAÇÃO ---
     # Convert ALL datetime columns to string before session storage
     date_cols = df.select_dtypes(include=['datetime64[ns]', 'datetime']).columns
     for col in date_cols:

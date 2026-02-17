@@ -12,6 +12,5 @@ class Clear_View(View):
         keys_to_clear = ['df_previous', 'df_current', 'available_months', 'admin_tax']
         for key in keys_to_clear:
             if key in request.session:
-                del request.session[key]
-        
+                del request.session[key]    
         return redirect('home')

@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} Calculo Fee {% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'calculation_fee/css/fee.css' %}">
+{% endblock %}
+
+{% block content %}
+    <main>
+        <div class="filter_container">
+            <form method="GET" id="month-form">
+                <select name="month" onchange="this.form.submit()">
+                    <option value="">-- Selecione a Competência --</option>
+                    {% for month in available_months %}
+                        <option value="{{ month }}" {% if month == selected_month %}selected{% endif %}>
+                            {{ month }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            <div class="download_actions">
+                <form action="{% url 'download_data' 'xlsx' %}" method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="month" value="{{ selected_month }}">
+                    <button type="submit" title="Baixar Excel" {% if not base_data %}disabled{% endif %}>
+                        <img src="{% static 'calculation_fee/img/xlsx.png' %}" alt="xlsx">
+                        <span>Excel</span>
+                    </button>
+                </form>
+
+                <form action="{% url 'download_data' 'csv' %}" method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="month" value="{{ selected_month }}">
+                    <button type="submit" title="Baixar CSV" {% if not base_data %}disabled{% endif %}>
+                        <img src="{% static 'calculation_fee/img/csv.png' %}" alt="csv">
+                        <span>CSV</span>
+                    </button>
+                </form>
+
+                <form action="{% url 'download_data' 'pdf' %}" method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="month" value="{{ selected_month }}">
+                    <button type="submit" title="Baixar PDF" {% if not base_data %}disabled{% endif %}>
+                        <img src="{% static 'calculation_fee/img/pdf.png' %}" alt="pdf">
+                        <span>PDF</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <section>
+            <div class="card">
+                <h3>Total Executado</h3>
+                <p>R$ {{ summary.grand_total|floatformat:2 }}</p>
+            </div>
+            <div class="card">
+                <h3>Exclusões</h3>
+                <p>R$ {{ summary.excluded_total|floatformat:2 }}</p>
+            </div>
+            <div class="card">
+                <h3>Base de Calculo</h3>
+                <p>R$ {{ summary.base_total|floatformat:2 }}</p>
+            </div>
+            <div class="card">
+                <h3>Fee ({{ admin_tax }}%)</h3>
+                <p class="highlight">R$ {{ summary.fee_value|floatformat:2 }}</p>
+            </div>
+        </section>
+
+        {% if base_data %}
+            <div class="table_container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Projeto</th>
+                            <th>Rubrica</th>
+                            <th>Histórico</th>
+                            <th>Data</th>
+                            <th>Valor Líquido</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in base_data %}
+                        <tr>
+                            <td>{{ row.projeto }}</td>
+                            <td>{{ row.rubrica }}</td>
+                            <td>{{ row.historico }}</td>
+                            <td>{{ row.data|date:"d/m/Y" }}</td> 
+                            <td>R$ {{ row.valor_liquido|floatformat:2 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="default_">
+                <p>Selecione um mês para visualizar o detalhamento.</p>
+            </div>
+        {% endif %}
+    </main>
+{% endblock %}

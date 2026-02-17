@@ -1,0 +1,134 @@
+/* header */
+main {
+    margin: 0;
+    padding: 0.7rem;
+}
+
+main section {
+    background-color: green;
+    border: 1px solid rgb(8, 71, 8);
+    box-shadow: 2px 2px 2px 0px rgba(12, 113, 27, 0.75);
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem;
+}
+
+main section div h3 {
+    color: rgb(231, 234, 231);
+    font-family: 'Arial Black', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    -webkit-text-stroke: 0.2px rgb(16, 107, 16);          
+}
+
+main section div p {
+    color: rgb(231, 234, 231); 
+    font-family: 'Arial Black', sans-serif;
+    font-size: 0.7rem;        
+}
+
+/* separetor */
+
+.filter_container {
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 0.6rem;
+}
+
+.filter_container select {
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    border: 2px solid green;
+    font-family: 'Arial Black', sans-serif;
+    color: green;
+    cursor: pointer;
+}
+
+/* Tabela de Resultados */
+.table_container {
+    margin-top: 0rem;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+}
+
+th {
+    background-color: rgb(204, 204, 209);
+    border: 1px solid rgb(18, 19, 18);
+    font-family: 'Arial Black', sans-serif;
+    font-size: 0.55rem;
+    padding: 0.15rem;
+    text-transform: uppercase;
+}
+
+td {
+    border: 1px solid rgb(206, 206, 208);
+    font-size: 0.7rem;
+    padding: 0.1rem 1rem;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.highlight {
+    font-size: 0.9rem !important;
+    color: #ffd700 !important; /* Destaque para o valor do Fee */
+}
+
+
+/* Estilo dos formulários de download para seguirem o padrão de botões do menu */
+
+.download_actions {
+    display: flex;
+    gap: 20px;
+}
+
+
+.download_actions form button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    gap: 3px;
+}
+
+.download_actions form button img {
+    width: 1.8rem; /* Tamanho levemente menor para caber na linha do seletor */
+    height: auto;
+    transition: transform 0.2s;
+}
+
+.download_actions form button span {
+    font-size: 0.6rem;
+    font-family: 'Arial Black', sans-serif;
+    color: green;
+    text-transform: uppercase;
+}
+
+.download_actions form button:hover:not(:disabled) img {
+    transform: scale(1.1);
+}
+
+.download_actions form button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.default_ {
+    text-align: center;
+    margin-top: 2rem;
+    color: #666;
+}

@@ -3,7 +3,7 @@ main {
     padding: 0.7rem;
 }
 
-/* Referente ao section 1 */
+/* section */
 
 main section {
     background-color: green;
@@ -29,13 +29,16 @@ main section div p {
     font-size: 0.7rem;        
 }
 
-/* Referente ao table */
+/* Table */
 
 main table {
     font-size: 0.8rem;
 }
 
-/* Referente aos metadados */
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
 main table thead tr th {
     background-color: rgb(204, 204, 209);
     border: 1px solid rgb(18, 19, 18);
@@ -45,13 +48,13 @@ main table thead tr th {
     text-transform: uppercase;
 }
 
-/* Referente as linhas */
 table tbody tr td {
     border: 1px solid rgb(206, 206, 208);
     font-size: 0.7rem;
     padding: 0.1rem 1rem;
     text-align: center;
 }
+
 .default_ {
     text-align: center;
     margin-top: 2rem;
