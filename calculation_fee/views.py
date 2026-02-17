@@ -64,26 +64,43 @@ class Fee_View(View):
 class Download_Data_View(View):
     """
     Handles the downloading of filtered ledger data in CSV, XLSX, or PDF.
+    Now includes summary data for the PDF header section.
     """
     def post(self, request, format_type):
-        # 1. Retrieve data from session and POST
+        # 1. Retrieve data and settings from session and POST
         df_dict = request.session.get('df_current', [])
+        available_months = request.session.get('available_months', [])
+        admin_tax = request.session.get('admin_tax', 0)
         selected_month = request.POST.get('month')
 
         # 2. Guard clause: if session is empty or month not selected
         if not df_dict or not selected_month:
-            return redirect('calculation_fee')
+            return redirect('fee')
 
-        # 3. Filter data using service
+        # 3. Filter data using service logic
         df = pd.DataFrame(df_dict)
-        df_base, _ = process_fee_calculations(df, selected_month)
+        df_base, df_excluded = process_fee_calculations(df, selected_month)
 
-        # 4. Routing to the specific generator based on the URL parameter
+        # 4. Prepare financial summary for the PDF header
+        # We calculate these values here to ensure the PDF header matches the UI cards
+        base_total = float(df_base['valor_liquido'].sum())
+        excluded_total = float(df_excluded['valor_liquido'].sum())
+        summary = {
+            'base_total': base_total,
+            'excluded_total': excluded_total,
+            'grand_total': base_total + excluded_total,
+            'fee_value': base_total * (float(admin_tax) / 100)
+        }
+
+        # 5. Routing to the specific generator based on the URL parameter
         if format_type == 'csv':
             return generate_csv(df_base)
+        
         elif format_type == 'xlsx':
             return generate_xlsx(df_base)
+        
         elif format_type == 'pdf':
-            return generate_pdf(df_base)
+            # Send df, month string, summary dict, and the tax rate to the PDF service
+            return generate_pdf(df_base, selected_month, summary, admin_tax)
             
-        return redirect('calculation_fee')
+        return redirect('fee')

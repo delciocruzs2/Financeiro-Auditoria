@@ -1,7 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-
-{% block title %} Calculo Fee {% endblock %}
+{% load humanize %} {% block title %} Calculo Fee {% endblock %}
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'calculation_fee/css/fee.css' %}">
@@ -54,19 +53,19 @@
         <section>
             <div class="card">
                 <h3>Total Executado</h3>
-                <p>R$ {{ summary.grand_total|floatformat:2 }}</p>
+                <p>R$ {{ summary.grand_total|floatformat:2|intcomma }}</p>
             </div>
             <div class="card">
                 <h3>Exclusões</h3>
-                <p>R$ {{ summary.excluded_total|floatformat:2 }}</p>
+                <p>R$ {{ summary.excluded_total|floatformat:2|intcomma }}</p>
             </div>
             <div class="card">
                 <h3>Base de Calculo</h3>
-                <p>R$ {{ summary.base_total|floatformat:2 }}</p>
+                <p>R$ {{ summary.base_total|floatformat:2|intcomma }}</p>
             </div>
             <div class="card">
                 <h3>Fee ({{ admin_tax }}%)</h3>
-                <p class="highlight">R$ {{ summary.fee_value|floatformat:2 }}</p>
+                <p class="highlight">R$ {{ summary.fee_value|floatformat:2|intcomma }}</p>
             </div>
         </section>
 
@@ -89,7 +88,7 @@
                             <td>{{ row.rubrica }}</td>
                             <td>{{ row.historico }}</td>
                             <td>{{ row.data|date:"d/m/Y" }}</td> 
-                            <td>R$ {{ row.valor_liquido|floatformat:2 }}</td>
+                            <td style="white-space: nowrap;">R$ {{ row.valor_liquido|floatformat:2|intcomma }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
