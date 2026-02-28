@@ -11,8 +11,11 @@ def process_fee_calculations(df, selected_month):
     Filters data by month and renames columns for consistent template access.
     Returns two DataFrames: one for the taxable base and one for exclusions.
     """
-    # 1. Ensure date format and filter by month
-    df['Dt Apuração'] = pd.to_datetime(df['Dt Apuração'])
+    # 1. Ensure date format and CLEAN invalid dates (NaT)
+    df['Dt Apuração'] = pd.to_datetime(df['Dt Apuração'], errors='coerce')
+    df = df.dropna(subset=['Dt Apuração']) # Remove lines with NaT dates
+    
+    # Filter by selected month
     mask_month = df['Dt Apuração'].dt.to_period('M').astype(str) == selected_month
     df_month = df[mask_month].copy()
 
@@ -25,13 +28,11 @@ def process_fee_calculations(df, selected_month):
         "Histórico": "historico"
     })
 
-    # 3. Define exclusion logic (adjust keywords as needed)
+    # 3. Define exclusion logic
     exclusion_keywords = ['OVERHEAD', 'ENCARGOS', 'TAXA']
-    
-    # Check if 'rubrica' contains any of the keywords
     is_exclusion = df_month['rubrica'].str.upper().str.contains('|'.join(exclusion_keywords), na=False)
 
-    # 4. Split the data into two groups
+    # 4. Split the data
     df_exclusions = df_month[is_exclusion].copy()
     df_base_calculation = df_month[~is_exclusion].copy()
 

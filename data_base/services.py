@@ -1,5 +1,6 @@
 import pandas as pd
 import os
+import io
 
 def clean_currency_brazil(value):
     """
@@ -33,22 +34,47 @@ def read_file_robust(uploaded_file):
     target_column = "Projeto"  # Column used to identify the header row
 
     if extension == ".csv":
-        encodings = ["latin1", "utf-8", "cp1252"]
-        separators = [";", ","]
-
+        # Latin1 is the most common for Brazilian CSVs from Excel (handles 'ó', 'ã', 'ç')
+        # We use errors='replace' to prevent the codec error from crashing the POST
+        encodings = ["latin1", "utf-8-sig", "cp1252"]
+        
         for encoding in encodings:
-            for sep in separators:
-                try:
-                    uploaded_file.seek(0)
-                    # Read without header first to find the correct row
-                    df_raw = pd.read_csv(uploaded_file, encoding=encoding, sep=sep, header=None, nrows=20)
-                    
-                    for i, row in df_raw.iterrows():
-                        if target_column in row.values:
-                            uploaded_file.seek(0)
-                            return pd.read_csv(uploaded_file, encoding=encoding, sep=sep, skiprows=i)
-                except Exception:
-                    continue
+            try:
+                uploaded_file.seek(0)
+                # TextIOWrapper translates bytes to strings
+                # errors='replace' avoids the "invalid continuation byte" error
+                text_stream = io.TextIOWrapper(uploaded_file, encoding=encoding, errors='replace')
+                
+                # We read using ';' as seen in your Notepad
+                df = pd.read_csv(
+                    text_stream, 
+                    sep=';', 
+                    decimal=',', 
+                    thousands='.',
+                    engine='python',
+                    on_bad_lines='skip'
+                )
+                
+                # Detach so we don't close the uploaded_file stream
+                text_stream.detach()
+
+                # Cleanup headers: remove hidden BOM and spaces
+                df.columns = [str(c).strip().replace("\ufeff", "") for c in df.columns]
+
+                # Debug: Print columns to your console to see what the system is reading
+                print(f"--- DETECTED COLUMNS ({encoding}): {df.columns.tolist()}")
+
+                # Validation: Does it have 'Projeto'?
+                if "Projeto" in df.columns:
+                    # Sync with XLSX expectations: force monetary to string
+                    for col in ["Débito", "Crédito"]:
+                        if col in df.columns:
+                            df[col] = df[col].astype(str)
+                    return df
+            except Exception as e:
+                print(f"--- CSV TRY ERROR ({encoding}): {e}")
+                continue
+                
         return None
 
     elif extension in [".xlsx", ".xls"]:

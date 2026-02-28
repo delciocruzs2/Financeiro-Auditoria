@@ -9,10 +9,6 @@ from .services import (
 )
 
 class Fee_View(View):
-    """
-    Main View for calculating the administrative fee.
-    Handles session data retrieval, filtering, and summary calculation.
-    """
     def get(self, request):
         # 1. Retrieve data from session
         df_dict = request.session.get('df_current', [])
@@ -20,36 +16,28 @@ class Fee_View(View):
         admin_tax = request.session.get('admin_tax', 0)
         selected_month = request.GET.get('month')
         
-        # Initialize variables
+        # --- FIX FOR NaT ERROR ---
+        # If 'NaT' is selected by accident or bug, redirect to clean state
+        if selected_month == "NaT":
+            return redirect('fee')
+
         base_data = []
         excluded_data = []
-        summary = {
-            'base_total': 0.0, 
-            'fee_value': 0.0, 
-            'excluded_total': 0.0, 
-            'grand_total': 0.0
-        }
+        summary = {'base_total': 0.0, 'fee_value': 0.0, 'excluded_total': 0.0, 'grand_total': 0.0}
 
-        # 2. Process data only if period is selected
+        # 2. Process data only if valid month is selected
         if df_dict and selected_month:
             df = pd.DataFrame(df_dict)
-            
-            # Call service (renames columns to 'valor_liquido' inside)
             df_base, df_excluded = process_fee_calculations(df, selected_month)
             
-            # 3. Financial Totals using the new column names
             summary['base_total'] = float(df_base['valor_liquido'].sum())
             summary['excluded_total'] = float(df_excluded['valor_liquido'].sum())
             summary['grand_total'] = summary['base_total'] + summary['excluded_total']
-            
-            # Calculate the final fee
             summary['fee_value'] = summary['base_total'] * (float(admin_tax) / 100)
 
-            # Convert to dictionary for HTML rendering
             base_data = df_base.to_dict('records')
             excluded_data = df_excluded.to_dict('records')
 
-        # 4. Context for the template
         context = {
             'available_months': available_months,
             'selected_month': selected_month,
@@ -58,7 +46,6 @@ class Fee_View(View):
             'summary': summary,
             'admin_tax': admin_tax,
         }
-        
         return render(request, 'calculation_fee/fee.html', context)
 
 class Download_Data_View(View):

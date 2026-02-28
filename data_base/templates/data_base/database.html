@@ -1,23 +1,27 @@
 {% extends 'base.html' %}
-
 {% load static %}
-
 {% block title %} Base de Dados {% endblock %}
-
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'data_base/css/database.css' %}">
 {% endblock %}
 
 {% block content %}
 <main>
-    <h2 >ARQUIVOS RAZÃO</h2>
+    <h2>ARQUIVOS RAZÃO</h2>
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div style="color: red; background: #fee; border: 1px solid red; padding: 10px; margin-bottom: 20px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
 
         <fieldset>
             <legend class="format_text">Razão anterior</legend>
             <div>
                 {{ form.previous_file }}
+                {% if form.previous_file.errors %}<p style="color: red;">{{ form.previous_file.errors }}</p>{% endif %}
             </div>
         </fieldset>
         
@@ -25,6 +29,7 @@
             <legend class="format_text">Razão atual</legend>
             <div>
                 {{ form.current_file }}
+                {% if form.current_file.errors %}<p style="color: red;">{{ form.current_file.errors }}</p>{% endif %}
             </div>
         </fieldset>
 
@@ -32,6 +37,7 @@
             <legend class="format_text">Taxa administrativa (%)</legend>
             <div>
                 {{ form.tax_adm }}
+                {% if form.tax_adm.errors %}<p style="color: red;">{{ form.tax_adm.errors }}</p>{% endif %}
             </div>
         </fieldset>
 
@@ -40,5 +46,4 @@
         </div>
     </form>
 </main>
-
 {% endblock %}
