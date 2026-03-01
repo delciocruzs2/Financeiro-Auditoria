@@ -17,10 +17,9 @@ main section.auditory-section {
 .card-content {
     display: flex;
     width: 100%;
-    justify-content: space-around;
+    justify-content: space-around; 
     align-items: center;
 }
-
 
 .header-info {
     text-align: left;
@@ -42,28 +41,27 @@ main section.auditory-section {
 }
 
 .filter-controls {
-    text-transform: uppercase;
     display: flex;
-    flex-direction:row;
-    align-items: flex-end;
-    gap: 8px;
+    align-items: center;
+    gap: 15px;
+    white-space: nowrap; 
 }
 
-.filter-main, .filter-dynamic {
+.filter-row {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.filter-controls label {
+.filter-label {
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: 'Arial Black', sans-serif;
     font-size: 0.85rem;
-    font-weight: bold;
+    text-transform: uppercase;
 }
 
 .filter-select, .filter-input {
-    padding: 5px;
+    padding: 5px 10px;
     border-radius: 4px;
     border: none;
     font-size: 0.8rem;
@@ -78,6 +76,7 @@ main section.auditory-section {
     border-radius: 4px;
     font-weight: bold;
     cursor: pointer;
+    text-transform: uppercase;
 }
 
 .clear-link {
@@ -85,9 +84,13 @@ main section.auditory-section {
     font-family: 'Arial Black', sans-serif;
     font-size: 0.75rem;
     text-decoration: none;
+    text-transform: uppercase;
 }
 
-/* Table */
+.clear-link:hover {
+    text-decoration: underline !important;
+}
+
 main table {
     width: 100%;
     font-size: 0.8rem;
@@ -115,10 +118,21 @@ table tbody tr td {
     text-align: center;
 }
 
-/* Delta Styles */
-.delta-value { font-weight: bold; }
-.delta-value.positive { color: green; }
-.delta-value.negative { color: red; }
+.nowrap-cell {
+    white-space: nowrap;
+}
+
+.delta-value { 
+    font-weight: bold; 
+}
+
+.delta-value.positive { 
+    color: green; 
+}
+
+.delta-value.negative { 
+    color: red; 
+}
 
 .default_ {
     text-align: center;
