@@ -9,11 +9,49 @@
 {% endblock %}
 
 {% block content %}
+<section class="auditory-section">
+    <div class="card-content">
+        <div class="header-info">
+            <h3>DIVERGÊNCIAS</h3>
+            <p>{{ discrepancies_count }} itens</p>
+        </div>
+        
+        <form method="GET" id="filter-nav-form" class="filter-controls">
+            <div class="filter-main">
+                <label>Visualizar por:</label>
+                <select name="filter_type" onchange="this.form.submit()" class="filter-select">
+                    <option value="All" {% if filter_type == 'All' %}selected{% endif %}>Todos</option>
+                    <option value="Project" {% if filter_type == 'Project' %}selected{% endif %}>Projeto</option>
+                    <option value="Category" {% if filter_type == 'Category' %}selected{% endif %}>Rubrica</option>
+                    <option value="Date" {% if filter_type == 'Date' %}selected{% endif %}>Data</option>
+                    <option value="Delta" {% if filter_type == 'Delta' %}selected{% endif %}>Status (Delta)</option>
+                </select>
+            </div>
 
-<section>
-    <div class="card">
-        <h3>Divergências</h3>
-        <p>{{ discrepancies_count }} itens</p>
+            <div class="filter-dynamic">
+                {% if filter_type == 'Project' %}
+                    <select name="search_query" onchange="this.form.submit()" class="filter-select">
+                        <option value="">-- Selecione o Projeto --</option>
+                        {% for p in projects_list %}
+                            <option value="{{ p }}" {% if search_query == p %}selected{% endif %}>{{ p }}</option>
+                        {% endfor %}
+                    </select>
+                {% elif filter_type == 'Delta' %}
+                    <select name="search_query" onchange="this.form.submit()" class="filter-select">
+                        <option value="">-- Selecione o Status --</option>
+                        <option value="positive" {% if search_query == 'positive' %}selected{% endif %}>Verde (Créditos)</option>
+                        <option value="negative" {% if search_query == 'negative' %}selected{% endif %}>Vermelho (Gastos)</option>
+                    </select>
+                {% elif filter_type != 'All' %}
+                    <input type="text" name="search_query" value="{{ search_query }}" placeholder="Buscar {{ filter_type }}..." class="filter-input">
+                    <button type="submit" class="filter-btn">Filtrar</button>
+                {% endif %}
+                
+                {% if filter_type != 'All' %}
+                    <a href="{% url 'auditory' %}" class="clear-link">Limpar Filtros</a>
+                {% endif %}
+            </div>
+        </form>
     </div>
 </section>
 
@@ -22,7 +60,8 @@
         <thead>
             <tr>
                 <th>Projeto</th>
-                <th>Rubrica</th> <th>Histórico</th>
+                <th>Rubrica</th> 
+                <th>Histórico</th>
                 <th>Data</th>
                 <th>Vlr Anterior</th>
                 <th>Vlr Atual</th>
@@ -33,8 +72,12 @@
         {% for item in audit_table %}
             <tr>
                 <td>{{ item.Projeto }}</td>
-                <td>{{ item.category }}</td> <td>{{ item.Histórico }}</td>
-                <td>{{ item.date }}</td> <td>R$ {{ item.prev_value|floatformat:2 }}</td> <td>R$ {{ item.curr_value|floatformat:2 }}</td> <td style="font-weight: bold; color: {% if item.Delta < 0 %}red{% else %}green{% endif %};">
+                <td>{{ item.category }}</td> 
+                <td>{{ item.Histórico }}</td>
+                <td>{{ item.date }}</td> 
+                <td>R$ {{ item.prev_value|floatformat:2 }}</td> 
+                <td>R$ {{ item.curr_value|floatformat:2 }}</td> 
+                <td class="delta-value {% if item.Delta < 0 %}negative{% else %}positive{% endif %}">
                     R$ {{ item.Delta|floatformat:2 }}
                 </td>
             </tr>
@@ -43,7 +86,7 @@
     </table>
 {% else %}
     <div class="default_">
-        <p>Nenhuma divergência encontrada ou nenhum dado processado no momento.</p>
+        <p>Nenhuma divergência encontrada para os critérios selecionados.</p>
     </div>
 {% endif %}
 

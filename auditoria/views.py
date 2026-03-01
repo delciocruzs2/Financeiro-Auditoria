@@ -3,25 +3,47 @@ from django.views import View
 from .services import perform_audit_comparison
 
 class Auditory_View(View):
-    """
-    Renders the audit results by comparing previous and current data from the session.
-    """
     def get(self, request):
-        # 1. Retrieve the separated data from session
         data_prev = request.session.get('df_previous')
         data_curr = request.session.get('df_current')
 
-        # 2. If data is missing, render the empty page
         if not data_prev or not data_curr:
             return render(request, 'auditoria/auditory.html')
 
-        # 3. Perform the calculation only for discrepancies
         audit_result = perform_audit_comparison(data_prev, data_curr)
+        results = audit_result['results']
 
-        # 4. Prepare context (using the keys your HTML expects)
+        # Capture filter parameters
+        filter_type = request.GET.get('filter_type', 'All')
+        search_query = request.GET.get('search_query', '')
+
+        filtered_table = results
+
+        # Filtering logic with English criteria
+        if filter_type == 'Project' and search_query:
+            filtered_table = [item for item in results if item.get('Projeto') == search_query]
+        
+        elif filter_type == 'Category' and search_query:
+            filtered_table = [item for item in results if search_query.lower() in str(item.get('category', '')).lower()]
+        
+        elif filter_type == 'Date' and search_query:
+            filtered_table = [item for item in results if search_query in str(item.get('date', ''))]
+        
+        elif filter_type == 'Delta' and search_query:
+            if search_query == 'positive':
+                filtered_table = [item for item in results if item.get('Delta', 0) >= 0]
+            elif search_query == 'negative':
+                filtered_table = [item for item in results if item.get('Delta', 0) < 0]
+
+        # Generate unique project list for the dropdown
+        projects_list = sorted(list(set(item.get('Projeto') for item in results if item.get('Projeto'))))
+
         context = {
-            'discrepancies_count': audit_result['summary']['discrepancies_count'],
-            'audit_table': audit_result['results']
+            'discrepancies_count': len(filtered_table),
+            'audit_table': filtered_table,
+            'projects_list': projects_list,
+            'filter_type': filter_type,
+            'search_query': search_query,
         }
 
         return render(request, 'auditoria/auditory.html', context)
