@@ -1,0 +1,15 @@
+# app files and directors
+app/__pycache__
+db.sqlite3
+
+# auditoria files and directors
+auditoria/__pycache__
+auditoria/migrations
+
+# data_base files and directors
+data_base/__pycache__
+data_base/migrations
+
+# calculation_fee files and directors
+calculation_fee/__pycache__
+calculation_fee/migrations
